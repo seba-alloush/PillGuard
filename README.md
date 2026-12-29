@@ -1,25 +1,31 @@
 # PillGuard — حارس الدواء
 
-Offline-first Android prototype built with HTML5, CSS3, vanilla JavaScript and Capacitor 6.
+Offline-first Android app prototype using HTML5, CSS3, vanilla JavaScript and Capacitor 6.
 
-> **Important:** PillGuard is an organizational reminder and visual-comparison prototype. It is not a medical device, medicine identifier, prescription checker, or substitute for a pharmacist or clinician. Never take, skip, repeat, or change a medicine based on this app's visual score or notification.
+## Implemented in this branch
 
-## What is currently implemented
+- Arabic-first RTL layout with Arabic, English, Spanish, French and German language selection. Some less prominent messages may fall back to English; review all translations before release.
+- Local IndexedDB storage for medicine names, prescription instructions, food relation, notes, reference package photos and multiple daily reminder times.
+- Add, edit and delete medicine records.
+- Optional daily local notifications for each user-entered time, including medicine name, saved instructions and food relation. Notification permission is requested only when reminders are configured.
+- Dashboard with today's reminder list and a separate, explicitly manual confirmation action.
+- Emergency information card stored locally on the device.
+- Camera capture, optional torch where supported, visual comparison estimate and local comparison history.
+- Large, high-contrast controls, visible text labels, responsive layout and vibration feedback where supported.
 
-- Arabic-first RTL interface with a language selector for Arabic, English, Spanish, French and German. The current selector translates only the main verification heading and switches direction; full localization is still planned.
-- Local IndexedDB storage for medication name, prescription instructions, one optional daily reminder time, package reference photo and colour signature.
-- Camera capture with rear-camera preference and optional torch where supported.
-- A simple average-colour image similarity estimate. It is **not OCR**, does not read medicine packaging, and cannot identify a medicine or dose. Similar-looking packages can produce misleading scores.
-- A local verification history. Saving a comparison records only that a comparison was performed; it does not record that a dose was taken.
-- Optional daily local notification with vibration. Android notification settings, battery optimization, Doze, exact-alarm access and device vendor behaviour may affect delivery. Notifications are not guaranteed and must not be the only reminder.
+## Medical safety
 
-## Safety and verification
+PillGuard is **not a medical device**, medicine identifier, prescription checker, dose calculator, or clinical decision tool. The camera feature compares coarse average colours only. It is not OCR and cannot identify the medicine, ingredient, strength, authenticity or expiry. Lighting, packaging and camera changes can affect the score. Different medicines may look similar.
 
-1. Read the medicine name, active ingredient and strength directly from the labelled package.
-2. Follow the current prescription and the instructions supplied by the prescriber or pharmacist.
-3. If the package, medicine, strength, or instructions are unclear, do not rely on the similarity score; ask a pharmacist or clinician.
-4. Never infer that a medicine is correct from a green/high-similarity result. The app deliberately does not mark a dose as taken from a camera match.
-5. Keep a separate reliable medication plan. Do not rely on PillGuard for urgent or life-critical reminders.
+Never take, skip, repeat or change a medicine based on this app, a reminder, or a visual score. Check the printed medicine name and strength and follow the current prescription. Ask a pharmacist or clinician when uncertain. A dose confirmation is a manual user-entered record only; it is not inferred from a photo or notification.
+
+## Notifications and reliability
+
+Reminders are optional and use Android local notifications. Android notification permission, notification-channel settings, Doze, battery optimization and device vendor behaviour may affect delivery. This prototype uses repeating, inexact schedules and does not guarantee exact timing. Notifications must not be the only reminder for any medicine.
+
+## Privacy
+
+Medication details, photos, emergency-card fields and history are stored in the app WebView's local IndexedDB. They are not intentionally uploaded to a remote service. Clearing app data or uninstalling may erase records. Emergency-card details can be sensitive; use only a device you control and avoid entering information you do not want stored there.
 
 ## Build a debug APK
 
@@ -36,16 +42,8 @@ cd android
 
 The debug APK is generated at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-GitHub Actions runs the Android debug build on pushes to `main`, `master`, or `feature/**`, and on manual dispatch. Download the `PillGuard-debug-apk` artifact from the workflow run.
+GitHub Actions builds on pushes to `main`, `master`, or `feature/**`. Download the `PillGuard-debug-apk` artifact from the relevant workflow run.
 
-## Android permissions
+## Not yet production-ready
 
-The workflow injects camera, vibration, notification and exact-alarm declarations into the generated manifest. Runtime notification permission is requested by the app when a reminder is configured. Exact alarms may require additional user approval on some Android versions; the app currently uses an inexact repeating schedule and does not promise exact delivery.
-
-## Privacy
-
-The app does not intentionally send medication details or photos to a remote service. Records are stored in the app WebView's local IndexedDB. Clearing app data or uninstalling may erase them. Use a test device and non-sensitive sample data during development.
-
-## Development status
-
-This repository is an early prototype, not a production-ready medical application. Full five-language localization, richer schedules, in-app dose workflow, emergency card, OCR-assisted text extraction, accessibility review, automated tests and physical-device validation remain future work. Any future OCR feature must be explicitly labelled as assistive only and must never establish medicine identity or automatically mark a dose taken.
+This is a development prototype. It has not been validated as a medical product or tested across a representative set of physical Android devices. Full professional translation review, accessibility testing, backup/restore, automated tests, notification delivery testing, security review and signed release configuration remain outstanding. No OCR-based medicine identity claim is implemented.
