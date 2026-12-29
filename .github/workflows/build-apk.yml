@@ -1,7 +1,7 @@
 name: Build PillGuard Android APK
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, improve-ui-input-reminders-arabic]
   workflow_dispatch:
 permissions:
   contents: read
