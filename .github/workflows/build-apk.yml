@@ -1,13 +1,20 @@
 name: Build PillGuard Android APK
+
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+      - 'feature/**'
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
-  group: pillguard-android-build
+  group: pillguard-android-build-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,22 +32,22 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Install remaining Android SDK packages
+      - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Install dependencies
         run: npm install
-      - name: Bundle app and native plugins
-        run: npx esbuild www/app.js --bundle --platform=browser --target=es2020 --outfile=www/app.bundle.js
+      - name: Bundle web app
+        run: npm run build:web
       - name: Create Android project
         run: npx cap add android
-      - name: Sync
+      - name: Sync Capacitor plugins
         run: npx cap sync android
-      - name: Add permissions
+      - name: Add Android permissions
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p=Path("android/app/src/main/AndroidManifest.xml")
-          s=p.read_text()
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
           permissions = [
               "android.permission.CAMERA",
               "android.permission.VIBRATE",
@@ -49,7 +57,7 @@ jobs:
           for permission in permissions:
               marker = f'<uses-permission android:name="{permission}"'
               if marker not in s:
-                  s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\n    <application', 1)
+                  s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\\n    <application', 1)
           p.write_text(s)
           PY
       - name: Build debug APK
