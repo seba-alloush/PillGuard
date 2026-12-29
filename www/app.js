@@ -33,7 +33,7 @@ async function enableNotifications(){
   let p=await LocalNotifications.checkPermissions();
   if(p.display!=="granted")p=await LocalNotifications.requestPermissions();
   if(p.display!=="granted"){toast("لم يتم منح إذن الإشعارات. يمكنك تفعيله من إعدادات الهاتف.");await updatePermissionStatus();return;}
-  try{const exact=await LocalNotifications.checkExactNotificationSetting();if(exact.exact_alarm===false)await LocalNotifications.requestExactNotificationSetting();}catch(_){/* Exact alarms are optional; reminders can still be scheduled inexactly. */}
+  try{const exact=await LocalNotifications.checkExactNotificationSetting();const exactStatus=exact.exactAlarm??exact.exact_alarm;if(exactStatus==="denied"||exactStatus===false)await LocalNotifications.requestExactNotificationSetting();}catch(_){/* Exact alarms are optional; reminders can still be scheduled inexactly. */}
   toast("تم منح إذن الإشعارات. أضف موعداً يومياً إلى الدواء لتفعيل تذكيره.");
  }catch(e){toast("تعذر طلب الإذن. تأكد من تثبيت نسخة Android الحديثة.");}
  await updatePermissionStatus();
@@ -67,7 +67,7 @@ async function scheduleReminder(med){
    channelId:"pillguard-reminders-v1",schedule:{at,repeats:true,every:"day",allowWhileIdle:false},
    extra:{medicationId:med.id}
   }]});
-  med.notificationId=notificationId;med.reminderEnabled=true;med.exactAlarmStatus=exact.exact_alarm||"unknown";
+  med.notificationId=notificationId;med.reminderEnabled=true;med.exactAlarmStatus=exact.exactAlarm??exact.exact_alarm??"unknown";
   await put("medications",med);
   toast("تم ضبط تذكير يومي صامت مع اهتزاز. قد يتأخر حسب إعدادات الهاتف وتوفير الطاقة.");
  }catch(e){console.error("Reminder scheduling failed",e);med.reminderEnabled=false;await put("medications",med);toast("تعذر تفعيل التذكير. افحص أذونات الإشعارات وإعدادات المنبهات في الهاتف.");}
