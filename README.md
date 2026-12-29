@@ -8,7 +8,7 @@ The app stores a caregiver-provided package photo and compares a camera sample u
 ## Current prototype scope
 - Local IndexedDB storage for medicine details, reference image and comparison history.
 - Camera capture, optional torch where supported, visual similarity estimate and vibration.
-- One optional reminder time field is stored only; scheduled notifications are not implemented yet.
+- One optional daily local notification can be scheduled on Android after notification permission is granted; timing can vary with Android battery and notification settings.
 - Language selector currently changes the interface direction and main heading only; full five-language translation is not complete.
 
 ## Build
