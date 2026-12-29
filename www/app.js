@@ -1,3 +1,4 @@
+import { LocalNotifications } from "@capacitor/local-notifications";
 (()=>{"use strict";
 const $=id=>document.getElementById(id);let db,refData=null,streams={verify:null,add:null},last=null,torch={verify:false,add:false};
 const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
@@ -31,7 +32,7 @@ function stop(which){streams[which]?.getTracks().forEach(t=>t.stop());streams[wh
 async function flash(which){const track=streams[which]?.getVideoTracks()[0];try{const caps=track?.getCapabilities?.();if(!caps?.torch)throw 0;torch[which]=!torch[which];await track.applyConstraints({advanced:[{torch:torch[which]}]})}catch(e){toast("الفلاش غير مدعوم على هذا الجهاز.")}}
 async function scheduleReminder(med){
  if(!med.schedule)return;
- const plugin=window.Capacitor?.Plugins?.LocalNotifications;
+ const plugin=LocalNotifications;
  if(!plugin){toast("حُفظ الدواء، لكن التذكير يتطلب تثبيت تطبيق Android ومنح إذن الإشعارات.");return}
  try{
   let permission=await plugin.checkPermissions();
