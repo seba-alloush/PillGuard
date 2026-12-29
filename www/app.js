@@ -64,7 +64,7 @@ async function scheduleReminder(med){
   await plugin.schedule({notifications:[{
    id:notificationId,title:"PillGuard — تذكير دوائي",
    body:"حان موعد التذكير المسجل لـ "+med.name+". تحقق من الوصفة وتعليمات العبوة.",
-   channelId:"pillguard-reminders-v1",schedule:{at,repeats:true,allowWhileIdle:false},
+   channelId:"pillguard-reminders-v1",schedule:{at,repeats:true,every:"day",allowWhileIdle:false},
    extra:{medicationId:med.id}
   }]});
   med.notificationId=notificationId;med.reminderEnabled=true;med.exactAlarmStatus=exact.exact_alarm||"unknown";
