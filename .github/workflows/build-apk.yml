@@ -61,7 +61,8 @@ jobs:
           PY
       - name: Install original PillGuard launcher icon
         run: |
-          test -f assets/pillguard-icon.png || (echo "Missing original icon: assets/pillguard-icon.png" && exit 1)
+          test -s assets/pillguard-icon.png || (echo "Missing or empty original icon: assets/pillguard-icon.png" && exit 1)
+          file assets/pillguard-icon.png
           mkdir -p android/app/src/main/res/drawable-nodpi
           cp assets/pillguard-icon.png android/app/src/main/res/drawable-nodpi/pillguard_icon.png
           python3 - <<'PY'
