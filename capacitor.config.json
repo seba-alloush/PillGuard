@@ -1,0 +1,6 @@
+{
+  "appId": "org.pillguard.app",
+  "appName": "PillGuard",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "captureInput": true }
+}
