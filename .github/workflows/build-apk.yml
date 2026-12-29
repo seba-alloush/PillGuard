@@ -59,6 +59,21 @@ jobs:
                   s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\n    <application', 1)
           p.write_text(s)
           PY
+      - name: Install original PillGuard launcher icon
+        run: |
+          test -f assets/pillguard-icon.png || (echo "Missing original icon: assets/pillguard-icon.png" && exit 1)
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          cp assets/pillguard-icon.png android/app/src/main/res/drawable-nodpi/pillguard_icon.png
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = s.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/pillguard_icon"')
+          s = s.replace('android:roundIcon="@mipmap/ic_launcher_round"', 'android:roundIcon="@drawable/pillguard_icon"')
+          p.write_text(s)
+          if '@drawable/pillguard_icon' not in s:
+              raise SystemExit("Launcher icon reference was not installed")
+          PY
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
