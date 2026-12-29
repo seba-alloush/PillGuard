@@ -1,0 +1,5 @@
+<!-- Merge into android/app/src/main/AndroidManifest.xml below <manifest>. -->
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<uses-feature android:name="android.hardware.camera" android:required="false" />
+<uses-feature android:name="android.hardware.camera.flash" android:required="false" />
