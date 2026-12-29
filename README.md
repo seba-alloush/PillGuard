@@ -29,6 +29,8 @@ Medication details, photos, emergency-card fields and history are stored in the 
 
 ## Build a debug APK
 
+The current CI workflow uses Node.js 20 and Java 17 and builds the Android debug package on feature-branch pushes.
+
 Requirements: Node.js 20, Java 17 and Android SDK command-line tools.
 
 ```bash
