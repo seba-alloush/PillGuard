@@ -8,7 +8,7 @@ The app stores a caregiver-provided package photo and compares a camera sample u
 ## Current prototype scope
 - Local IndexedDB storage for medicine details, reference image and comparison history.
 - Camera capture, optional torch where supported, visual similarity estimate and vibration.
-- One optional daily local notification can be scheduled on Android after notification permission is granted; timing can vary with Android battery and notification settings.
+- One optional daily Android reminder can be scheduled after notification permission is granted. The app creates a silent notification channel with vibration enabled; Android notification-channel settings, Doze/battery optimization and exact-alarm access can affect delivery time. It is a reminder, not a medical alarm, and must not be relied on as the only dose-safety measure.
 - Language selector currently changes the interface direction and main heading only; full five-language translation is not complete.
 
 ## Build
