@@ -29,6 +29,8 @@ jobs:
             build-tools;35.0.0
       - name: Install dependencies
         run: npm install
+      - name: Bundle app and native plugins
+        run: npx esbuild www/app.js --bundle --platform=browser --target=es2020 --outfile=www/app.bundle.js
       - name: Create Android project
         run: npx cap add android
       - name: Sync
