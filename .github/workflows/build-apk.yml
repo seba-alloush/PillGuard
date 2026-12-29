@@ -19,10 +19,11 @@ jobs:
           java-version: '17'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-      - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
       - name: Install dependencies
         run: npm install
       - name: Create Android project
@@ -35,9 +36,16 @@ jobs:
           from pathlib import Path
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
-          marker='    <uses-permission android:name="android.permission.CAMERA" />'
-          if marker not in s:
-              s=s.replace('<application', marker+'\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application', 1)
+          permissions = [
+              "android.permission.CAMERA",
+              "android.permission.VIBRATE",
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.SCHEDULE_EXACT_ALARM",
+          ]
+          for permission in permissions:
+              marker = f'<uses-permission android:name="{permission}"'
+              if marker not in s:
+                  s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\n    <application', 1)
           p.write_text(s)
           PY
       - name: Build debug APK
