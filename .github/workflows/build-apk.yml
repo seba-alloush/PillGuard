@@ -57,7 +57,7 @@ jobs:
           for permission in permissions:
               marker = f'<uses-permission android:name="{permission}"'
               if marker not in s:
-                  s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\\n    <application', 1)
+                  s = s.replace("<application", f'    <uses-permission android:name="{permission}" />\n    <application', 1)
           p.write_text(s)
           PY
       - name: Build debug APK
