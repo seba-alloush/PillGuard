@@ -17,7 +17,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
       - name: Install dependencies
         run: npm install
       - name: Create Android project
@@ -30,8 +36,9 @@ jobs:
           from pathlib import Path
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
-          for line in ['<uses-permission android:name="android.permission.CAMERA" />','<uses-permission android:name="android.permission.VIBRATE" />']:
-              if line not in s: s=s.replace('<application', '    '+line+'\n    <application', 1)
+          marker='    <uses-permission android:name="android.permission.CAMERA" />'
+          if marker not in s:
+              s=s.replace('<application', marker+'\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application', 1)
           p.write_text(s)
           PY
       - name: Build debug APK
